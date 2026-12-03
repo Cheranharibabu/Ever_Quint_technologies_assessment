@@ -172,3 +172,32 @@ def test_general_classifier_caches_and_includes_type_fields():
     assert out["model"] == "general"
     assert "predicted_type" in out and isinstance(out["predicted_type"], str)
     assert all("type" in entry and "class" in entry and "confidence" in entry for entry in out["top_3"])
+
+
+def test_general_classifier_handles_low_res_cifar10_horse():
+    cfg = TrainingConfig()
+    cifar_dir = cfg.data_dir / "cifar-10-batches-py"
+    baseline_ckpt, _, _ = get_checkpoint_paths(cfg.checkpoints_dir, "baseline")
+    if not cifar_dir.exists() or not baseline_ckpt.exists():
+        pytest.skip("CIFAR-10 or trained checkpoints not available.")
+
+    from torchvision.datasets import CIFAR10
+    from training.evaluate import predict_general_pil_image
+
+    ds = CIFAR10(root=str(cfg.data_dir), train=False, download=False)
+    horse_img, _ = ds[13]  # CIFAR-10 Horse test sample
+    out_32 = predict_general_pil_image(horse_img, cfg)
+    assert out_32["predicted_class"] == "Horse"
+
+    # Also verify upscaled pixelated 32x32 image rescues cleanly to Horse
+    upscaled = horse_img.resize((224, 224), Image.Resampling.NEAREST)
+    out_up = predict_general_pil_image(upscaled, cfg)
+    assert out_up["predicted_type"] == "Horse"
+
+    # Verify JPEG-upscaled CIFAR-10 Dog thumbnail predicts Dog (never false Human)
+    dog_img, _ = ds[16]
+    buf = io.BytesIO()
+    dog_img.resize((224, 224), Image.Resampling.NEAREST).save(buf, format="JPEG", quality=85)
+    with Image.open(buf) as jpeg_dog:
+        out_dog = predict_general_pil_image(jpeg_dog, cfg)
+    assert out_dog["predicted_type"] == "Dog"

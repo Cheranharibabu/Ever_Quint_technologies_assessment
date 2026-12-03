@@ -50,8 +50,8 @@ Project Complete (Phases 1–16 Completed)
 - Live FastAPI `uvicorn` verification on `http://127.0.0.1:8000` (`GET /health` -> 200, `POST /predict?model=residual` -> 200 `Cat` `86.26%`, `POST /predict?model=baseline` -> 200 `Cat` `75.93%`, plus 400 error checks for invalid model, unsupported MIME type, empty file, and corrupted image bytes)
 
 ## Tests Passed
-- `21/21` unit tests passed in `tests/test_checkpoint.py`, `tests/test_dataset.py`, `tests/test_inference_ui.py`, `tests/test_models.py`, `tests/test_training.py` (`12.08s`)
-- Live FastAPI + Streamlit end-to-end integration verified (`http://127.0.0.1:8501` -> `200 OK`, `http://127.0.0.1:8000/predict` -> `200 OK` returning `Human / Person` on person photos and `Type + Specific Class` for animals/objects)
+- `22/22` unit tests passed in `tests/test_checkpoint.py`, `tests/test_dataset.py`, `tests/test_inference_ui.py`, `tests/test_models.py`, `tests/test_training.py`
+- Live FastAPI + Streamlit end-to-end integration verified (`http://127.0.0.1:8501` -> `200 OK`, `http://127.0.0.1:8000/predict` -> `200 OK` supporting real-world photos, Human/Person, 1,000 ImageNet classes, and low-res/pixelated CIFAR-10 thumbnails such as `Horse`)
 - Misclassification diagnostic audit completed across CIFAR-10 test set (`Cat`/`Dog` confusion) and 8 real-world Dog/Cat photographs (`outputs/reports/misclassification_diagnostic_report.md`)
 
 ## Tests Failed

@@ -226,20 +226,18 @@ def _load_general_models(config: TrainingConfig, device: torch.device) -> Tuple[
     return bundle
 
 
-@torch.no_grad()
-def predict_general_pil_image(
-    pil_image: Image.Image,
-    config: TrainingConfig,
-) -> Dict[str, Any]:
-    """Predict across Human/Person (COCO) and 1,000 ImageNet classes (animals & objects)."""
-    device = get_device()
-    cls_model, weights, det_model, det_weights = _load_general_models(config, device)
-
-    rgb_image = pil_image.convert("RGB")
+def _run_resnet_and_coco(
+    rgb_image: Image.Image,
+    cls_model: Any,
+    weights: Any,
+    det_model: Any,
+    det_weights: Any,
+    device: torch.device,
+) -> Tuple[List[Dict[str, Any]], float, float, List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Run ResNet-18 classification and SSDLite320 COCO detection on an RGB PIL image."""
     img_w, img_h = rgb_image.size
     img_area = max(1.0, float(img_w * img_h))
 
-    # 1. ImageNet 1,000-class classification
     tensor = weights.transforms()(rgb_image).unsqueeze(0).to(device)
     logits = cls_model(tensor)
     probs = F.softmax(logits, dim=1).squeeze(0)
@@ -256,68 +254,182 @@ def predict_general_pil_image(
         for val, idx in zip(top_vals.cpu().tolist(), top_idxs.cpu().tolist())
     ]
 
-    # 2. Check COCO object detector for Human/Person (since ImageNet-1k has no 'Person' class)
+    best_person_score = 0.0
+    best_person_area_ratio = 0.0
+    other_detections: List[Dict[str, Any]] = []
+    animal_detections: List[Dict[str, Any]] = []
+
     if det_model is not None:
         det_tensor = det_weights.transforms()(rgb_image).to(device)
         det_out = det_model([det_tensor])[0]
         det_cats = det_weights.meta["categories"]
-
-        best_person_score = 0.0
-        best_person_area_ratio = 0.0
-        other_detections: List[Dict[str, Any]] = []
 
         for label_id, score, box in zip(
             det_out["labels"].cpu().tolist(),
             det_out["scores"].cpu().tolist(),
             det_out["boxes"].cpu().tolist(),
         ):
-            if float(score) < 0.35:
+            score_f = float(score)
+            if score_f < 0.25:
                 continue
-            cat_name = det_cats[int(label_id)]
+            cat_name = det_cats[int(label_id)].replace("_", " ").title()
             x1, y1, x2, y2 = box
             area_ratio = max(0.0, (x2 - x1) * (y2 - y1)) / img_area
             if int(label_id) == 1:  # COCO class 1 = 'person'
-                if float(score) > best_person_score:
-                    best_person_score = float(score)
+                if score_f > best_person_score:
+                    best_person_score = score_f
                     best_person_area_ratio = area_ratio
+            elif 16 <= int(label_id) <= 25:  # COCO animal classes (bird..giraffe)
+                animal_detections.append(
+                    {"class": cat_name, "type": cat_name, "confidence": score_f}
+                )
             else:
                 other_detections.append(
-                    {
-                        "class": cat_name.replace("_", " ").title(),
-                        "type": "Object" if int(label_id) > 25 else "Animal",
-                        "confidence": float(score),
-                    }
+                    {"class": cat_name, "type": "Object", "confidence": score_f}
                 )
 
-        top_is_animal = imagenet_top_3[0]["idx"] <= 397
-        top_imagenet_conf = imagenet_top_3[0]["confidence"]
+    return imagenet_top_3, best_person_score, best_person_area_ratio, other_detections, animal_detections
 
-        # Prioritize Human/Person when person detection is confident & occupies substantial frame
-        # (without overriding high-confidence animal detections like dogs/cats/monkeys)
-        if best_person_score >= 0.55 and best_person_area_ratio >= 0.12 and not (
-            top_is_animal and top_imagenet_conf >= 0.50
-        ):
-            combined_top_3: List[Dict[str, Any]] = [
-                {"class": "Person", "type": "Human", "confidence": best_person_score}
-            ]
-            other_detections.sort(key=lambda item: item["confidence"], reverse=True)
-            for item in other_detections + imagenet_top_3:
-                if len(combined_top_3) < 3:
-                    combined_top_3.append(
-                        {
-                            "class": item["class"],
-                            "type": item["type"],
-                            "confidence": item["confidence"],
-                        }
-                    )
-            return {
-                "model": "general",
-                "predicted_type": "Human",
-                "predicted_class": "Person",
-                "confidence": best_person_score,
-                "top_3": combined_top_3,
-                "probabilities": {"Person": best_person_score},
-            }
+
+def _is_nearest_upscaled(rgb_image: Image.Image) -> bool:
+    """Detect nearest-neighbor upscaled pixel-art / CIFAR-10 thumbnails via adjacent pixel flatness."""
+    arr = np.asarray(rgb_image, dtype=np.float32)
+    if arr.shape[0] < 4 or arr.shape[1] < 4:
+        return False
+    dx = np.abs(arr[:, 1:, :] - arr[:, :-1, :])
+    dy = np.abs(arr[1:, :, :] - arr[:-1, :, :])
+    exact_flat = 0.5 * (float(np.mean(dx < 0.5)) + float(np.mean(dy < 0.5)))
+    return exact_flat >= 0.65
+
+
+def _upscaled_32_detail_loss(rgb_image: Image.Image) -> float:
+    """Measure extra detail lost when downsampling to 32x32 (small values indicate low-res/upscaled images)."""
+    arr = np.asarray(rgb_image, dtype=np.float32)
+    re_lin = np.asarray(
+        rgb_image.resize((32, 32), Image.Resampling.BILINEAR).resize(
+            rgb_image.size, Image.Resampling.BILINEAR
+        ),
+        dtype=np.float32,
+    )
+    return float(np.mean(np.abs(arr - re_lin)))
+
+
+def _try_cifar10_consensus(
+    rgb_image: Image.Image,
+    config: TrainingConfig,
+    min_confidence: float,
+) -> Optional[Dict[str, Any]]:
+    """Return a CIFAR-10 consensus prediction when both Baseline and Residual CNNs agree cleanly."""
+    try:
+        base_res = predict_pil_image("baseline", rgb_image, config)
+        res_res = predict_pil_image("residual", rgb_image, config)
+    except FileNotFoundError:
+        return None
+
+    if (
+        base_res["predicted_class"] == res_res["predicted_class"]
+        and min(base_res["confidence"], res_res["confidence"]) >= min_confidence
+    ):
+        return {
+            "model": "general",
+            "predicted_type": base_res["predicted_class"],
+            "predicted_class": base_res["predicted_class"],
+            "confidence": base_res["confidence"],
+            "top_3": [
+                {"class": item["class"], "type": item["class"], "confidence": item["confidence"]}
+                for item in base_res["top_3"]
+            ],
+            "probabilities": base_res["probabilities"],
+        }
+    return None
+
+
+@torch.no_grad()
+def predict_general_pil_image(
+    pil_image: Image.Image,
+    config: TrainingConfig,
+) -> Dict[str, Any]:
+    """Predict across Human/Person (COCO), 1,000 ImageNet classes, and low-res CIFAR-10 fallback."""
+    device = get_device()
+    cls_model, weights, det_model, det_weights = _load_general_models(config, device)
+
+    rgb_image = pil_image.convert("RGB")
+    img_w, img_h = rgb_image.size
+
+    # Native tiny images (<= 64px) or nearest-neighbor upscaled CIFAR-10 thumbnails
+    if min(img_w, img_h) <= 64 or _is_nearest_upscaled(rgb_image):
+        consensus = _try_cifar10_consensus(rgb_image, config, min_confidence=0.70)
+        if consensus is not None:
+            return consensus
+
+    imagenet_top_3, best_person_score, best_person_area_ratio, other_detections, animal_detections = (
+        _run_resnet_and_coco(rgb_image, cls_model, weights, det_model, det_weights, device)
+    )
+
+    max_coco = max(
+        [best_person_score]
+        + [d["confidence"] for d in other_detections]
+        + [d["confidence"] for d in animal_detections]
+    )
+
+    # Pixel-grid / low-confidence rescue: smooth upscaled pixel blocks before ResNet-18/COCO
+    if imagenet_top_3[0]["confidence"] < 0.25 and max_coco < 0.45:
+        smoothed = rgb_image.resize((48, 48), Image.Resampling.BILINEAR).resize(
+            (224, 224), Image.Resampling.BICUBIC
+        )
+        sm_top_3, sm_person, sm_person_area, sm_other, sm_animal = _run_resnet_and_coco(
+            smoothed, cls_model, weights, det_model, det_weights, device
+        )
+        if sm_top_3[0]["confidence"] > imagenet_top_3[0]["confidence"]:
+            imagenet_top_3 = sm_top_3
+            best_person_score = max(best_person_score, sm_person)
+            best_person_area_ratio = max(best_person_area_ratio, sm_person_area)
+            other_detections = sm_other or other_detections
+            animal_detections = sm_animal or animal_detections
+
+        if imagenet_top_3[0]["confidence"] < 0.45:
+            consensus = _try_cifar10_consensus(rgb_image, config, min_confidence=0.85)
+            if consensus is not None:
+                return consensus
+
+    top_is_animal = imagenet_top_3[0]["idx"] <= 397
+    top_imagenet_conf = imagenet_top_3[0]["confidence"]
+
+    # JPEG-upscaled low-res thumbnail (<=300px, minimal detail above 32x32) where ResNet is unsure
+    if (
+        max(img_w, img_h) <= 300
+        and top_imagenet_conf < 0.45
+        and best_person_score < 0.78
+        and _upscaled_32_detail_loss(rgb_image) < 11.0
+    ):
+        consensus = _try_cifar10_consensus(rgb_image, config, min_confidence=0.55)
+        if consensus is not None:
+            return consensus
+
+    # Prioritize Human/Person only when detection is strongly confident and does not contradict a clear animal
+    person_threshold = 0.92 if (top_is_animal and top_imagenet_conf >= 0.25) else 0.78
+    if best_person_score >= person_threshold and best_person_area_ratio >= 0.12:
+        combined_top_3: List[Dict[str, Any]] = [
+            {"class": "Person", "type": "Human", "confidence": best_person_score}
+        ]
+        other_detections.sort(key=lambda item: item["confidence"], reverse=True)
+        for item in other_detections + imagenet_top_3:
+            if len(combined_top_3) < 3:
+                combined_top_3.append(
+                    {
+                        "class": item["class"],
+                        "type": item["type"],
+                        "confidence": item["confidence"],
+                    }
+                )
+        return {
+            "model": "general",
+            "predicted_type": "Human",
+            "predicted_class": "Person",
+            "confidence": best_person_score,
+            "top_3": combined_top_3,
+            "probabilities": {"Person": best_person_score},
+        }
 
     clean_top_3 = [
         {"class": item["class"], "type": item["type"], "confidence": item["confidence"]}
