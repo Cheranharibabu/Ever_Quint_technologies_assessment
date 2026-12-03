@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Water Tank Visualizer Icon">
+  <rect width="64" height="64" rx="14" fill="#0F172A"/>
+  <!-- Grid backdrop -->
+  <path d="M12 20H52M12 32H52M12 44H52M20 12V52M32 12V52M44 12V52" stroke="#1E293B" stroke-width="1"/>
+  <!-- Trapped water -->
+  <rect x="20" y="28" width="24" height="20" rx="2" fill="#0EA5E9" fill-opacity="0.88"/>
+  <!-- Water surface highlight -->
+  <path d="M20 28 Q26 25 32 28 T44 28" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"/>
+  <!-- Blocks -->
+  <rect x="12" y="24" width="8" height="24" rx="1.5" fill="#FACC15"/>
+  <rect x="44" y="16" width="8" height="32" rx="1.5" fill="#FACC15"/>
+  <rect x="28" y="40" width="8" height="8" rx="1.5" fill="#FACC15"/>
+</svg>

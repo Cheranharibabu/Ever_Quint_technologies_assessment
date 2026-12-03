@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Water Tank Visualizer — Trapping Rain Water Algorithm</title>
+  <meta
+    name="description"
+    content="Interactive SVG visualizer for the Water Tank Problem (Trapping Rain Water) using the O(n) Two-Pointer algorithm in Vanilla JavaScript."
+  />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <img src="assets/logo.svg" alt="Water Tank Visualizer logo" class="brand-logo" width="44" height="44" />
+          <div class="brand-text">
+            <div class="brand-title-row">
+              <h1>Water Tank Visualizer</h1>
+              <span class="badge badge-vanilla">Vanilla JavaScript</span>
+            </div>
+            <p class="brand-subtitle">Trapping Rain Water Algorithm &middot; Two-Pointer O(n) Solution</p>
+          </div>
+        </div>
+        <div class="header-meta" aria-label="Assignment Context">
+          <span class="meta-pill">HTML5 &middot; CSS3 &middot; SVG</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- Input Panel + Sample Examples -->
+      <section class="panel input-panel" aria-labelledby="input-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="input-heading">Block Heights Input</h2>
+            <p class="panel-desc">Enter non-negative integers separated by commas (with or without brackets).</p>
+          </div>
+        </div>
+
+        <form id="tank-form" class="input-form" novalidate>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="heights-input" class="sr-only">Block heights array</label>
+              <input
+                id="heights-input"
+                name="heights"
+                type="text"
+                class="text-input"
+                value="[0,4,0,0,0,6,0,6,4,0]"
+                placeholder="e.g. [0,4,0,0,0,6,0,6,4,0] or 3, 0, 2, 0, 4"
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="input-error input-hint"
+              />
+              <p id="input-hint" class="input-hint">
+                Accepts integers &ge; 0. Example: <code>[0,4,0,0,0,6,0,6,4,0]</code>
+              </p>
+            </div>
+
+            <div class="button-group">
+              <button type="submit" id="calculate-btn" class="btn btn-primary">
+                Calculate
+              </button>
+              <button type="button" id="load-example-btn" class="btn btn-secondary">
+                Load Example
+              </button>
+              <button type="button" id="clear-btn" class="btn btn-ghost">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <div id="input-error" class="error-banner hidden" role="alert" aria-live="polite"></div>
+        </form>
+
+        <!-- Sample Examples -->
+        <div class="samples-section" aria-labelledby="samples-heading">
+          <div class="samples-header">
+            <h3 id="samples-heading">Sample Examples</h3>
+            <span class="samples-sub">Click any preset to load and visualize immediately</span>
+          </div>
+          <div id="samples-list" class="samples-grid" role="list"></div>
+        </div>
+      </section>
+
+      <!-- Result Dashboard -->
+      <section class="dashboard-section" aria-labelledby="metrics-heading">
+        <h2 id="metrics-heading" class="sr-only">Calculation Results</h2>
+        <div class="metrics-grid">
+          <article class="metric-card metric-card-primary">
+            <span class="metric-label">Total Water Trapped</span>
+            <strong id="metric-water" class="metric-value">18 Units</strong>
+            <span id="metric-water-sub" class="metric-sub">Across 10 columns</span>
+          </article>
+
+          <article class="metric-card">
+            <span class="metric-label">Number of Blocks</span>
+            <strong id="metric-blocks" class="metric-value">10</strong>
+            <span class="metric-sub">Array length (n)</span>
+          </article>
+
+          <article class="metric-card">
+            <span class="metric-label">Maximum Height</span>
+            <strong id="metric-max-height" class="metric-value">6</strong>
+            <span class="metric-sub">Tallest elevation</span>
+          </article>
+
+          <article class="metric-card">
+            <span class="metric-label">Time Complexity</span>
+            <strong id="metric-time" class="metric-value mono">O(n)</strong>
+            <span class="metric-sub">Single two-pointer pass</span>
+          </article>
+
+          <article class="metric-card">
+            <span class="metric-label">Space Complexity</span>
+            <strong id="metric-space" class="metric-value mono">O(1)</strong>
+            <span class="metric-sub">Constant auxiliary memory</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- SVG Visualization + Step-by-Step Controls -->
+      <section class="panel viz-panel" aria-labelledby="viz-heading">
+        <div class="panel-header viz-header">
+          <div>
+            <h2 id="viz-heading">SVG Tank Visualization</h2>
+            <p class="panel-desc" id="viz-subtitle">
+              Visualizing blocks and trapped water units in a proportional SVG grid.
+            </p>
+          </div>
+
+          <div class="viz-toolbar">
+            <div class="segmented-control" role="group" aria-label="Visualization display mode">
+              <button
+                type="button"
+                id="mode-combined-btn"
+                class="seg-btn active"
+                data-mode="combined"
+                aria-pressed="true"
+              >
+                Blocks + Water
+              </button>
+              <button
+                type="button"
+                id="mode-water-btn"
+                class="seg-btn"
+                data-mode="water-only"
+                aria-pressed="false"
+              >
+                Water Only
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Playback Bar -->
+        <div class="playback-bar" aria-labelledby="playback-heading">
+          <div class="playback-controls">
+            <span id="playback-heading" class="playback-label">Two-Pointer Walkthrough:</span>
+            <button type="button" id="play-btn" class="btn btn-sm btn-primary">
+              Play
+            </button>
+            <button type="button" id="pause-btn" class="btn btn-sm btn-secondary" disabled>
+              Pause
+            </button>
+            <button type="button" id="step-prev-btn" class="btn btn-sm btn-ghost" title="Previous step" aria-label="Previous step">
+              Prev
+            </button>
+            <button type="button" id="step-next-btn" class="btn btn-sm btn-ghost" title="Next step" aria-label="Next step">
+              Next
+            </button>
+            <button type="button" id="reset-anim-btn" class="btn btn-sm btn-ghost">
+              Reset
+            </button>
+
+            <label class="speed-control" for="speed-select">
+              <span>Speed</span>
+              <select id="speed-select" class="select-input">
+                <option value="1200">0.5x</option>
+                <option value="700" selected>1x</option>
+                <option value="350">2x</option>
+                <option value="150">4x</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="playback-readout">
+            <span class="readout-pill">Step: <strong id="step-counter">0 / 0</strong></span>
+            <span class="readout-pill readout-water">Running Water: <strong id="running-water">0 Units</strong></span>
+            <span class="readout-pill readout-left">leftMax: <strong id="readout-left-max">0</strong></span>
+            <span class="readout-pill readout-right">rightMax: <strong id="readout-right-max">0</strong></span>
+          </div>
+        </div>
+
+        <div id="step-explanation" class="step-explanation" aria-live="polite">
+          Click <strong>Play</strong> or <strong>Next</strong> to animate how the two pointers scan inward and calculate trapped water.
+        </div>
+
+        <!-- SVG Stage -->
+        <div class="svg-wrapper">
+          <div id="svg-container" class="svg-container" role="region" aria-label="Water tank SVG diagram"></div>
+          <div id="svg-tooltip" class="svg-tooltip hidden" role="status" aria-hidden="true"></div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend" aria-label="Visualization legend">
+          <div class="legend-item">
+            <span class="legend-swatch swatch-block"></span>
+            <span>Elevation Block</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch swatch-water"></span>
+            <span>Trapped Water</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch swatch-left"></span>
+            <span>Left Pointer (L) / leftMax</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch swatch-right"></span>
+            <span>Right Pointer (R) / rightMax</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Algorithm Explanation -->
+      <section class="panel explanation-panel" aria-labelledby="algo-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="algo-heading">How the Two-Pointer Algorithm Works</h2>
+            <p class="panel-desc">
+              A linear-time, constant-space strategy for computing trapped rainwater without extra prefix/suffix arrays.
+            </p>
+          </div>
+        </div>
+
+        <div class="explanation-grid">
+          <article class="info-card">
+            <div class="info-step">1</div>
+            <h3>Two Pointers at Both Ends</h3>
+            <p>
+              Initialize <code>left = 0</code> and <code>right = n - 1</code> along with
+              <code>leftMax = 0</code> and <code>rightMax = 0</code>. At each iteration, compare
+              <code>heights[left]</code> and <code>heights[right]</code> and advance the pointer on the shorter side.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="info-step">2</div>
+            <h3>Left Max &amp; Right Max Invariant</h3>
+            <p>
+              When <code>heights[left] &le; heights[right]</code>, we know a wall at least as tall as
+              <code>leftMax</code> exists on the right side. Therefore, the water level at
+              <code>left</code> is bounded solely by <code>leftMax</code> (and symmetrically by
+              <code>rightMax</code> when moving <code>right</code>).
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="info-step">3</div>
+            <h3>Trapped Water Calculation</h3>
+            <p>
+              For the active column, if its height is greater than or equal to the side&rsquo;s max,
+              update that max (0 water trapped). Otherwise, add
+              <code>sideMax - heights[index]</code> to the total trapped water. Each element is
+              visited once: <strong>O(n)</strong> time, <strong>O(1)</strong> space.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="container footer-inner">
+        <span>Water Tank Visualizer &mdash; Ever Quint Interview Assignment</span>
+        <span>Built with HTML5, CSS3, Vanilla JS &amp; SVG</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/algorithm.js"></script>
+  <script src="js/visualization.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
