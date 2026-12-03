@@ -1,0 +1,4 @@
+2026-12-01 18:12:30 | INFO     | Comparison complete. Report written to D:\Ever Quint\CIFAR-10 Image Classification\outputs\reports\model_comparison_report.md
+2026-12-01 18:12:30 | INFO     | Under the fixed 12-epoch budget, the Residual CNN achieved 81.86% test accuracy compared to 83.09% for the Baseline CNN (-1.23 percentage points).
+2026-12-01 18:13:21 | INFO     | Comparison complete. Report written to D:\Ever Quint\CIFAR-10 Image Classification\outputs\reports\model_comparison_report.md
+2026-12-01 18:13:21 | INFO     | Under the fixed 12-epoch budget, the Residual CNN achieved 81.86% test accuracy compared to 83.09% for the Baseline CNN (-1.23 percentage points).

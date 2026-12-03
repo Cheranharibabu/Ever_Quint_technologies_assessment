@@ -1,0 +1,317 @@
+query_id,mode,provider,model,rouge1,rouge2,rougeL,generated_summary
+Q01,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.624,0.4397,0.4845,"precisely manipulate knowledge is still limited, and hence on knowledge-intensive tasks, their performance
+lags behind task-specific architectures.
+Additionally, providing provenance for their
+decisions and updating their world knowledge remain open research problems.
+
+Pretrained models with a differentiable access mechanism to explicit non-parametric
+memory have so far been only investigated for extractive downstream tasks.
+
+We
+explore a general-purpose fine-tuning recipe for retrieval-augmente"
+Q02,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.2641,0.0652,0.1299,"to a small set of Wikipedia documents
+and thus introduces unwanted bias.
+
+We will discuss this issue
+more in Section 5.1.
+
+9Lucene implementation.
+BM25 parameters b = 0.4 (document length normalization) and k1 = 0.9 (term frequency
+scaling) are tuned using development sets.
+
+k: # of retrieved passages
+Top-k accuracy (%)
+BM25
+# Train: 1k
+# Train: 10k
+# Train: 20k
+# Train: 40k
+# Train: all (59k)
+Figure 1: Retriever top-k accuracy with different numbers of training examples used in our dense passag"
+Q03,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.2249,0.0436,0.1026,"Improving language models by retrieving from trillions of tokens
+Sampling.
+
+When sampling, at the end of a chunk Cu, we use SCaNN to retrieve neighbours Ret(Cu),
+based on the embedding Bert(Cu).
+
+The encoded neighbours Eu= Encoder(Ret(Cu)) are then
+used to condition the generation of the next chunk Cu+1, which we do incrementally: overall the
+cost of sampling is thus quadratic in the size of the sampled sequence, as when sampling from
+regular Transformers; the added cost of retrieval is linear i"
+Q04,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.4227,0.1611,0.1918,"REALM: Retrieval-Augmented Language Model Pre-Training
+decide what knowledge to retrieve and use during inference.
+
+Before making each prediction, the language model uses
+the retriever to retrieve documents1 from a large corpus
+such as Wikipedia, and then attends over those documents
+to help inform its prediction.
+
+Learning this model end-toend requires backpropagating through a retrieval step that
+considers an entire corpus of textual knowledge, as shown
+in Figure 1.
+
+The key intuition of REALM"
+Q05,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.2868,0.0554,0.1103,"Khattab and Matei Zaharia.
+
+ColBERT: Efficient and effective passage search via contextualized late interaction over bert.
+In Proceedings of the 43rd International ACM SIGIR
+conference on research and development in Information Retrieval, pp.
+
+39–48, 2020.
+
+URL
+https://arxiv.org/abs/2004.12832.
+
+Tom ́aˇs Koˇcisk`y, Jonathan Schwarz, Phil Blunsom, Chris Dyer, Karl Moritz Hermann, G ́abor Melis,
+and Edward Grefenstette.
+
+The NarrativeQA Reading Comprehension Challenge.
+
+Transactions
+of the Associa"
+Q06,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.611,0.5638,0.5579,"Precise Zero-Shot Dense Retrieval without Relevance Labels
+Luyu Gao∗†
+Xueguang Ma∗‡
+Jimmy Lin‡
+Jamie Callan†
+†Language Technologies Institute, Carnegie Mellon University
+‡David R.
+
+Cheriton School of Computer Science, University of Waterloo
+{luyug, callan}@cs.cmu.edu, {x93ma, jimmylin}@uwaterloo.ca
+Abstract
+While dense retrieval has been shown effective and efficient across tasks and languages,
+it remains difficult to create effective fully
+zero-shot dense retrieval systems when no relevance lab"
+Q07,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.3457,0.0743,0.1481,"Preprint.
+
+Type
+Input
+Output
+Definitions
+Retrieve
+x / x, y
+{yes, no, continue}
+Decides when to retrieve with R
+ISREL
+x, d
+{relevant, irrelevant}
+d provides useful information to solve x.
+
+ISSUP
+x, d, y
+{fully supported, partially
+supported, no support}
+All of the verification-worthy statement in y
+is supported by d.
+
+ISUSE
+x, y
+{5, 4, 3, 2, 1}
+y is a useful response to x.
+
+Table 1: Four types of reflection tokens used in SELF-RAG.
+
+Each type uses several tokens to represent
+its output values.
+
+T"
+Q08,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.5859,0.4422,0.5051,"(LLMs) inevitably
+exhibit hallucinations since the accuracy of
+generated texts cannot be secured solely by
+the parametric knowledge they encapsulate.
+Although retrieval-augmented generation (RAG)
+is a practicable complement to LLMs, it relies
+heavily on the relevance of retrieved documents, raising concerns about how the model
+behaves if retrieval goes wrong.
+
+To this end, we
+propose the Corrective Retrieval Augmented
+Generation (CRAG) to improve the robustness
+of generation.
+
+Specifically, a li"
+Q09,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.5676,0.4887,0.518,"retrieval system that augments the
+parametric knowledge of large language models with contextual information at various levels of
+abstraction.
+By employing recursive clustering and summarization techniques, RAPTOR creates a
+hierarchical tree structure that is capable of synthesizing information across various sections of the
+retrieval corpora.
+
+During the query phase, RAPTOR leverages this tree structure for more effective
+retrieval.
+
+Our controlled experiments demonstrated that RAPTOR not only "
+Q10,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.5395,0.4449,0.4912,"ory.
+
+Observing a serial-position-like effect in language models is perhaps surprising, since the selfattention mechanisms underlying Transformer language models is technically equally capable of retrieving any token from their contexts.
+
+Conclusion
+We empirically study how language models use
+long input contexts via a series of controlled experiments.
+
+We show that language model performance degrades significantly when changing the
+position of relevant information, indicating that
+models strugg"
+Q11,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.6131,0.4968,0.4355,"for finding the most similar pair from 65
+hours with BERT / RoBERTa to about 5 seconds with SBERT, while maintaining the accuracy from BERT.
+We evaluate SBERT and SRoBERTa on common STS tasks and transfer learning tasks,
+where it outperforms other state-of-the-art
+sentence embeddings methods.1
+Introduction
+In this publication, we present Sentence-BERT
+(SBERT), a modification of the BERT network using siamese and triplet networks that is able to
+derive semantically meaningful sentence embeddings2"
+Q12,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.277,0.0267,0.1252,"series, the intermediate size of a model is 4 times its embedding size: dffn=4demb.
+
+=== Scaled dot-product attention ===
+
+==== Attention head ====
+The attention mechanism used in the transformer architecture are scaled dot-product attention units.
+
+For each unit, the transformer model learns three weight matrices: the query weights WQ, the key weights WK, and the value weights WV.
+
+The module takes three sequences, a query sequence, a key sequence, and a value sequence.
+
+The query sequence is a"
+Q13,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.3194,0.0882,0.1796,"word based only on its context.
+
+Unlike left-toright language model pre-training, the MLM objective enables the representation to fuse the left
+and the right context, which allows us to pretrain a deep bidirectional Transformer.
+
+In addition to the masked language model, we also use
+a “next sentence prediction” task that jointly pretrains text-pair representations.
+
+The contributions
+of our paper are as follows:
+• We demonstrate the importance of bidirectional
+pre-training for language represent"
+Q14,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.5685,0.4075,0.4433,"for reasoning (e.g.
+
+chain-of-thought prompting) and acting (e.g.
+
+action
+plan generation) have primarily been studied as separate topics.
+In this paper, we
+explore the use of LLMs to generate both reasoning traces and task-specific actions
+in an interleaved manner, allowing for greater synergy between the two: reasoning
+traces help the model induce, track, and update action plans as well as handle
+exceptions, while actions allow it to interface with and gather additional information
+from extern"
+Q15,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.4159,0.1737,0.1869,"reasoning, and symbolic manipulation, and is potentially applicable (at least
+in principle) to any task that humans can solve via language.
+
+4.
+Finally, chain-of-thought reasoning can be readily elicited in sufficiently large off-the-shelf
+language models simply by including examples of chain of thought sequences into the
+exemplars of few-shot prompting.
+
+In empirical experiments, we will observe the utility of chain-of-thought prompting for arithmetic
+reasoning (Section 3), commonsense reasonin"
+Q16,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.416,0.097,0.1597,"tune it.
+
+This scaling helps to reduce the need to retune hyperparameters when we vary
+r (Yang & Hu, 2021).
+
+A Generalization of Full Fine-tuning.
+A more general form of fine-tuning allows the training of
+a subset of the pre-trained parameters.
+
+LoRA takes a step further and does not require the accumulated gradient update to weight matrices to have full-rank during adaptation.
+
+This means that when
+applying LoRA to all weight matrices and training all biases2, we roughly recover the expressiven"
+Q17,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.5039,0.502,0.5039,"In information retrieval, Okapi BM25 (BM is an abbreviation of best matching) is a ranking function used by search engines to estimate the relevance of documents to a given search query. It is based on the probabilistic retrieval framework developed in the 1970s and 1980s by Stephen E. Robertson, Karen Spärck Jones, and others.
+The name of the actual ranking function is BM25. The fuller name, Okapi BM25, includes the name of the first system to use it, which was the Okapi information retrieval s"
+Q18,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.3259,0.0744,0.163,"and is getting widely adopted and used in evaluation benchmarks for Information Retrieval models.
+
+== Performance and correctness measures ==
+The evaluation of an information retrieval system' is the process of assessing how well a system meets the information needs of its users. In general, measurement considers a collection of documents to be searched and a search query. Traditional evaluation metrics, designed for Boolean retrieval or top-k retrieval, include precision and recall. All measure"
+Q19,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.7424,0.6806,0.672,"# Cosine similarity
+Source: https://en.wikipedia.org/wiki/Cosine_similarity
+License: CC BY-SA 4.0
+
+In data analysis, cosine similarity is a measure of similarity between two non-zero vectors defined in an inner product space.
+
+Cosine similarity is the cosine of the angle between the vectors; that is, it is the dot product of the vectors divided by the product of their lengths.
+
+It follows that the cosine similarity does not depend on the magnitudes of the vectors, but only on their angle.
+
+The c"
+Q20,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.661,0.5787,0.5805,"# Vector database
+Source: https://en.wikipedia.org/wiki/Vector_database
+License: CC BY-SA 4.0
+
+A vector database, vector store or vector search engine is a database that stores and retrieves embeddings of data in vector space.
+
+Vector databases typically implement approximate nearest neighbor algorithms so users can search for records semantically similar to a given input, unlike traditional databases which primarily look up records by exact match.
+
+Use-cases for vector databases include similar"
+Q21,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.4128,0.101,0.151,"model customizations
+(e.g., balancing the trade-off between citation previsions and completeness).
+
+RELATED WORK
+Retrieval-Augmented Generation.
+Retrieval-Augmented Generation (RAG) augments the input
+space of LMs with retrieved text passages (Guu et al., 2020; Lewis et al., 2020), leading to large
+improvements in knowledge-intensive tasks after fine-tuning or used with off-the-shelf LMs (Ram
+et al., 2023).
+
+A more recent work (Luo et al., 2023) instruction-tunes an LM with a fixed number provid"
+Q22,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.3288,0.3258,0.3288,"ROUGE-N: Overlap of n-grams between the system and reference summaries.
+ROUGE-1 refers to the overlap of unigrams (each word) between the system and reference summaries.
+ROUGE-2 refers to the overlap of bigrams between the system and reference summaries.
+ROUGE-L: Longest Common Subsequence (LCS) based statistics. Longest common subsequence problem takes into account sentence-level structure similarity naturally and identifies longest co-occurring in sequence n-grams automatically.
+ROUGE-W: Weigh"
+Q23,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.2733,0.0183,0.1185,"in their writing.
+
+OpenAI has also found such a lack of accuracy in their own AI detection software that the company shut it down entirely.
+== Mitigation methods ==
+As of 2025, there is still ongoing research to try to mitigate the occurrence of hallucinations.
+
+Research in 2022 has shown that language models not only hallucinate but also amplify hallucinations, even for those which were designed to alleviate this issue.
+
+Researchers from OpenAI wrote that hallucinations occur because the traini"
+Q24,Extractive Top-3 Context,none,hybrid-retrieval-top3,0.257,0.0565,0.1285,"Figure 1: The Transformer - model architecture.
+
+The Transformer follows this overall architecture using stacked self-attention and point-wise, fully
+connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1,
+respectively.
+
+3.1
+Encoder and Decoder Stacks
+Encoder:
+The encoder is composed of a stack of N = 6 identical layers.
+
+Each layer has two
+sub-layers.
+
+The first is a multi-head self-attention mechanism, and the second is a simple, positionwise fully co"
+Q01,LLM (short),ollama,qwen2.5:3b,0.2617,0.1689,0.1812,"Retrieval-Augmented Generation (RAG) combines pre-trained parametric and non-parametric memory for knowledge-intensive NLP tasks by integrating a pre-trained sequence-to-sequence transformer as parametric memory and a dense vector index of Wikipedia as non-parametric memory, allowing for effective knowledge access and manipulation [2, 3, 4]."
+Q02,LLM (short),ollama,qwen2.5:3b,0.2938,0.1029,0.1695,"Dense Passage Retrieval (DPR) trains dual-encoder embeddings using a small set of questions and passages, achieving better performance than BM25, which relies on a larger dataset [1, 2]. DPR's effectiveness is demonstrated by its ability to outperform BM25 even with just 1,000 training examples [2]. Additionally, DPR can be combined with generation models to further enhance performance [5]."
+Q03,LLM (short),ollama,qwen2.5:3b,0.2886,0.0302,0.1393,"RETRO autoregressive language model retrieves chunks from trillions of tokens using SCaNN to find nearest neighbours based on Bert embeddings [1]. These neighbours are then used to condition the generation of the next chunk, incrementally reducing the sampling cost to quadratic in sequence length [1]. The model defines a retrieval-enhanced sequence log-likelihood that depends on both previous tokens and retrieved neighbours [2]."
+Q17,LLM (short),ollama,qwen2.5:3b,0.3651,0.1339,0.2656,"Okapi BM25 is a ranking function used in search engines to estimate document relevance to a query, based on the probabilistic retrieval framework [1]. It incorporates term frequency (tf) and document length normalization through parameters k1 and b. The term frequency is adjusted by k1+1/(f(qi,D)+k1(1−b+b|D|/avgdl)), where f(qi,D) is the term frequency in the document, |D| is the document length, and avgdl is the average document length [3]. Parameters k1 and b control term frequency normalization and document length normalization, respectively [3]. The parameter b is typically set to 0.75, with k1 usually chosen within [1.2, 2.0] [3]."
+Q18,LLM (short),ollama,qwen2.5:3b,0.2591,0.0314,0.1658,"Precision and recall are evaluation concepts in information retrieval, designed for Boolean or top-k retrieval models. Precision measures the proportion of retrieved documents that are relevant, while recall assesses the proportion of relevant documents that are retrieved. These metrics assume a ground truth of relevance for every document [1]."
+Q19,LLM (short),ollama,qwen2.5:3b,0.3242,0.1415,0.2446,"Cosine similarity is defined mathematically as the dot product of two vectors divided by the product of their lengths [1]. It measures the cosine of the angle between vectors, ranging from -1 for opposite directions to +1 for the same direction, with 0 indicating orthogonality [2]. In text matching, cosine similarity compares the term frequency vectors of documents, indicating how similar their content is, independent of document length [3]."
+Q01,LLM (medium),ollama,qwen2.5:3b,0.5394,0.2333,0.2365,"Retrieval-Augmented Generation (RAG) combines parametric and non-parametric memory to address the limitations of pre-trained language models in knowledge-intensive Natural Language Processing (NLP) tasks. The approach, as explored in [1], aims to enhance the performance of sequence-to-sequence (seq2seq) models by integrating a pre-trained parametric memory with a non-parametric memory, such as a dense vector index of Wikipedia. This hybrid model is fine-tuned using a retrieval-augmented generation (RAG) method, which allows the model to access and utilize external knowledge sources [2, 3, 4].
+
+The key components of RAG include a pre-trained seq2seq transformer for the parametric memory and a dense vector index of Wikipedia for the non-parametric memory. The model is trained end-to-end, enabling it to generate coherent and contextually relevant responses that leverage both types of memory [2, 4]. RAG models have been shown to outperform both parametric seq2seq models and task-specific architectures on knowledge-intensive NLP tasks [4].
+
+The effectiveness of RAG is validated through its ability to provide provenance for decisions and to update its world knowledge without requiring retraining [1, 3]. Future work may investigate whether the two components can be jointly pre-trained from scratch, potentially using objectives similar to those used in BART [3]. Overall, RAG represents a promising approach for combining parametric and non-parametric memory in NLP, opening up new research directions [3]."
+Q02,LLM (medium),ollama,qwen2.5:3b,0.3364,0.1292,0.1835,"Dense Passage Retrieval (DPR) and BM25 are both methods used for efficient passage retrieval in open-domain question answering. DPR trains dual-encoder embeddings using a small set of questions and passages, which is more sample efficient and can outperform BM25 with fewer training examples [2, 3]. DPR's training process involves exploring the number of training examples needed for good performance, as shown in Figure 1, where a DPR trained with only 1,000 examples already outperforms BM25 [2]. DPR's performance can be further improved by adding more training examples, as seen in the results of adding more training examples from 1k to 59k [2]. DPR's dual-encoder framework allows it to learn embeddings from a small number of questions and passages, unlike BM25 which relies on a set of Wikipedia documents [1]. The dual-encoder framework of DPR is also noted to be flexible and can be combined with generation models to achieve good performance on open-domain QA and other knowledge-intensive tasks [5]. However, DPR's performance can be further improved by adding more training examples and by exploring different training schemes [2]. In contrast, BM25's performance is limited by the set of Wikipedia documents used for training, which can introduce unwanted bias [1]."
+Q03,LLM (medium),ollama,qwen2.5:3b,0.2601,0.0125,0.1424,"The RETRO autoregressive language model retrieves chunks from trillions of tokens by using a non-trainable operator Ret, which is specified in §2.3. The model uses the embedding of the retrieved neighbours to condition the generation of the next chunk. The likelihood of the i-th token of the u-th chunk only depends on previously seen tokens and the data retrieved from the previous chunks. RETRO retrieves k=2 neighbours of r=5 tokens each for each chunk. The model's autoregressive property is preserved, as the probability of the i-th token of the u-th chunk only depends on previously seen tokens and the data retrieved from the previous chunks. The model's retrieval pathway is shown in Figure 2, where chunks are split into smaller units and retrieval is applied to these units. The model's performance is evaluated using the function bpb(·), which allows for the assessment of the impact of evaluation leakage over predictive performance. The model can directly exploit training data leakage into evaluation sets, as demonstrated in an example where chunks are almost entirely retrieved from neighbours."
+Q17,LLM (medium),ollama,qwen2.5:3b,0.3757,0.2074,0.2487,"Okapi BM25 is a ranking function used in information retrieval to estimate the relevance of documents to a given search query. It is based on the probabilistic retrieval framework and is named after the Okapi information retrieval system, which used it in the 1980s and 1990s. The function is defined as:
+
+\[ \text{score}(D,Q) = \sum_{i=1}^{n} \text{IDF}(q_i) \cdot f(q_i,D) \cdot \left( k_1 + 1 + \frac{f(q_i,D)}{k_1 \cdot (1 - b + b \cdot \frac{|D|}{\text{avgdl}})} \right) \]
+
+Here, \( f(q_i,D) \) is the number of times the keyword \( q_i \) occurs in the document \( D \), \( |D| \) is the length of the document in words, and \( \text{avgdl} \) is the average document length in the text collection. The parameters \( k_1 \) and \( b \) control term frequency and length normalization. Typically, \( k_1 \) is chosen within the range of 1.2 to 2.0, and \( b \) is set to 0.75. The parameter \( b \) is crucial as it controls the balance between the document length and the term frequency normalization. When \( b \) is close to 1, the score is heavily influenced by the term frequency, making it more sensitive to the length of the document. When \( b \) is close to 0, the score is less influenced by the document length, making it more sensitive to the term frequency. At the extreme values, \( b = 1 \) results in the BM11 function, and \( b = 0 \) results in the BM15 function."
+Q18,LLM (medium),ollama,qwen2.5:3b,0.3571,0.0432,0.1929,"Precision, recall, and ranking are key concepts in information retrieval. Precision measures the proportion of retrieved documents that are relevant, while recall assesses the proportion of relevant documents that are retrieved. These metrics are based on a ground truth notion of relevance, where every document is known to be either relevant or non-relevant to a particular query. Ranking, on the other hand, involves evaluating the order in which documents are presented to users, often using methods like score normalization and voting techniques such as CombSUM or Borda count. Ranking can also be enhanced by integrating lexical and semantic signals, or by combining results from multiple search systems. Additionally, ranking can be improved by considering the interdependencies between terms, either through models that assume independence or through models that account for these dependencies. [1] [2] [3] [4]"
+Q19,LLM (medium),ollama,qwen2.5:3b,0.6448,0.3093,0.3655,"Cosine similarity is defined mathematically as the cosine of the angle between two non-zero vectors in an inner product space. It is calculated by dividing the dot product of the vectors by the product of their lengths. Mathematically, this is expressed as [2]: 
+
+\[ \text{SC}(A, B) = \cos(\theta) = \frac{A \cdot B}{\|A\| \|B\|} \]
+
+Where \( A \cdot B \) is the dot product of vectors A and B, and \( \|A\| \) and \( \|B\| \) are the magnitudes of vectors A and B, respectively. The cosine similarity ranges from -1 to 1, with values of +1 indicating vectors pointing in the same direction, -1 indicating vectors pointing in opposite directions, and 0 indicating orthogonality (no correlation). 
+
+In the context of document vectors, cosine similarity can be seen as a method of normalizing document length during comparison. For example, in information retrieval, the cosine similarity of two documents will range from 0 to 1, since the term frequencies cannot be negative. The angle between two term frequency vectors cannot be greater than 90°. If the attribute vectors are normalized by subtracting the vector means, the measure is called the centered cosine similarity and is equivalent to the Pearson correlation coefficient. 
+
+Cosine similarity is also used to measure cohesion within clusters in data mining. It is a measure that is low in complexity, especially for sparse vectors, only considering the non-zero coordinates."

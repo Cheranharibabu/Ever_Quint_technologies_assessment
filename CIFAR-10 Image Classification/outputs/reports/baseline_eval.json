@@ -1,0 +1,219 @@
+{
+  "model_name": "baseline",
+  "checkpoint_path": "D:\\Ever Quint\\CIFAR-10 Image Classification\\outputs\\checkpoints\\baseline\\baseline_best.pth",
+  "checkpoint_epoch": 12,
+  "total_params": 814826,
+  "trainable_params": 814826,
+  "training_duration_sec": 1391.0038362000014,
+  "final_train_acc": 0.7968,
+  "best_val_acc": 0.8338,
+  "test_loss": 0.4996649746894836,
+  "accuracy": 0.8309,
+  "macro_precision": 0.8298798129465361,
+  "macro_recall": 0.8309000000000001,
+  "macro_f1": 0.8292611709688987,
+  "weighted_precision": 0.829879812946536,
+  "weighted_recall": 0.8309,
+  "weighted_f1": 0.8292611709688986,
+  "per_class": {
+    "Airplane": {
+      "accuracy": 0.842,
+      "precision": 0.8411588411588412,
+      "recall": 0.842,
+      "f1_score": 0.8415792103948025,
+      "support": 1000
+    },
+    "Automobile": {
+      "accuracy": 0.926,
+      "precision": 0.9241516966067864,
+      "recall": 0.926,
+      "f1_score": 0.9250749250749251,
+      "support": 1000
+    },
+    "Bird": {
+      "accuracy": 0.722,
+      "precision": 0.8040089086859689,
+      "recall": 0.722,
+      "f1_score": 0.7608008429926238,
+      "support": 1000
+    },
+    "Cat": {
+      "accuracy": 0.611,
+      "precision": 0.7317365269461078,
+      "recall": 0.611,
+      "f1_score": 0.6659400544959128,
+      "support": 1000
+    },
+    "Deer": {
+      "accuracy": 0.84,
+      "precision": 0.7992388201712655,
+      "recall": 0.84,
+      "f1_score": 0.8191126279863481,
+      "support": 1000
+    },
+    "Dog": {
+      "accuracy": 0.78,
+      "precision": 0.7202216066481995,
+      "recall": 0.78,
+      "f1_score": 0.7489198271723476,
+      "support": 1000
+    },
+    "Frog": {
+      "accuracy": 0.887,
+      "precision": 0.8305243445692884,
+      "recall": 0.887,
+      "f1_score": 0.8578336557059961,
+      "support": 1000
+    },
+    "Horse": {
+      "accuracy": 0.874,
+      "precision": 0.8775100401606426,
+      "recall": 0.874,
+      "f1_score": 0.875751503006012,
+      "support": 1000
+    },
+    "Ship": {
+      "accuracy": 0.904,
+      "precision": 0.9076305220883534,
+      "recall": 0.904,
+      "f1_score": 0.905811623246493,
+      "support": 1000
+    },
+    "Truck": {
+      "accuracy": 0.923,
+      "precision": 0.8626168224299066,
+      "recall": 0.923,
+      "f1_score": 0.8917874396135266,
+      "support": 1000
+    }
+  },
+  "confusion_matrix": [
+    [
+      842,
+      14,
+      32,
+      10,
+      11,
+      2,
+      5,
+      9,
+      41,
+      34
+    ],
+    [
+      6,
+      926,
+      0,
+      1,
+      0,
+      2,
+      2,
+      1,
+      8,
+      54
+    ],
+    [
+      49,
+      1,
+      722,
+      25,
+      62,
+      53,
+      57,
+      13,
+      7,
+      11
+    ],
+    [
+      20,
+      1,
+      43,
+      611,
+      50,
+      162,
+      62,
+      21,
+      11,
+      19
+    ],
+    [
+      8,
+      1,
+      26,
+      30,
+      840,
+      26,
+      31,
+      33,
+      5,
+      0
+    ],
+    [
+      7,
+      0,
+      32,
+      91,
+      34,
+      780,
+      14,
+      34,
+      3,
+      5
+    ],
+    [
+      6,
+      3,
+      31,
+      36,
+      20,
+      11,
+      887,
+      4,
+      1,
+      1
+    ],
+    [
+      9,
+      1,
+      9,
+      22,
+      29,
+      44,
+      4,
+      874,
+      1,
+      7
+    ],
+    [
+      40,
+      20,
+      1,
+      6,
+      3,
+      2,
+      4,
+      4,
+      904,
+      16
+    ],
+    [
+      14,
+      35,
+      2,
+      3,
+      2,
+      1,
+      2,
+      3,
+      15,
+      923
+    ]
+  ],
+  "total_test_samples": 10000,
+  "total_misclassified": 1691,
+  "plots": {
+    "confusion_matrix": "D:\\Ever Quint\\CIFAR-10 Image Classification\\outputs\\plots\\baseline_confusion_matrix.png",
+    "correct_predictions": "D:\\Ever Quint\\CIFAR-10 Image Classification\\outputs\\predictions\\baseline_correct_predictions.png",
+    "misclassified_predictions": "D:\\Ever Quint\\CIFAR-10 Image Classification\\outputs\\predictions\\baseline_misclassified_predictions.png"
+  }
+}

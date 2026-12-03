@@ -1,0 +1,24 @@
+2026-12-01 16:04:09 | INFO     | Starting training for 'baseline' on device=cpu (PyTorch 2.15.0+cpu)
+2026-12-01 16:04:11 | INFO     | Dataset ready | train=45000 val=5000 test=10000 | batch=(128, 3, 32, 32)
+2026-12-01 16:04:12 | INFO     | Saved sample grid to D:\Ever Quint\CIFAR-10 Image Classification\outputs\plots\cifar10_sample_grid.png
+2026-12-01 16:04:12 | INFO     | Model 'baseline' | Total params: 814,826 | Trainable params: 814,826
+2026-12-01 16:06:24 | INFO     | [BASELINE] Epoch 01/01 | LR: 0.001000 | Train Loss: 2.9209 Acc: 29.51% | Val Loss: 1.5684 Acc: 47.10% | Time: 132.4s [BEST]
+2026-12-01 16:06:24 | INFO     | Finished training baseline in 132.4s (wall 132.5s). Best Val Acc: 47.10%
+2026-12-01 16:06:25 | INFO     | Saved training curves: D:\Ever Quint\CIFAR-10 Image Classification\outputs\plots\baseline_loss_curve.png, D:\Ever Quint\CIFAR-10 Image Classification\outputs\plots\baseline_accuracy_curve.png
+2026-12-01 16:50:41 | INFO     | Starting training for 'baseline' on device=cpu (PyTorch 2.15.0+cpu)
+2026-12-01 16:50:43 | INFO     | Dataset ready | train=45000 val=5000 test=10000 | batch=(128, 3, 32, 32)
+2026-12-01 16:50:43 | INFO     | Model 'baseline' | Total params: 814,826 | Trainable params: 814,826
+2026-12-01 16:52:19 | INFO     | [BASELINE] Epoch 01/12 | LR: 0.001500 | Train Loss: 1.6413 Acc: 40.80% | Val Loss: 1.1562 Acc: 57.68% | Time: 95.7s [BEST]
+2026-12-01 16:54:11 | INFO     | [BASELINE] Epoch 02/12 | LR: 0.001475 | Train Loss: 1.2067 Acc: 56.94% | Val Loss: 0.8684 Acc: 68.94% | Time: 112.4s [BEST]
+2026-12-01 16:56:12 | INFO     | [BASELINE] Epoch 03/12 | LR: 0.001400 | Train Loss: 1.0200 Acc: 63.98% | Val Loss: 0.7669 Acc: 72.72% | Time: 120.8s [BEST]
+2026-12-01 16:58:26 | INFO     | [BASELINE] Epoch 04/12 | LR: 0.001282 | Train Loss: 0.9129 Acc: 67.93% | Val Loss: 0.6977 Acc: 74.98% | Time: 133.6s [BEST]
+2026-12-01 17:00:36 | INFO     | [BASELINE] Epoch 05/12 | LR: 0.001128 | Train Loss: 0.8333 Acc: 70.66% | Val Loss: 0.6425 Acc: 77.02% | Time: 129.9s [BEST]
+2026-12-01 17:02:45 | INFO     | [BASELINE] Epoch 06/12 | LR: 0.000948 | Train Loss: 0.7678 Acc: 73.11% | Val Loss: 0.5856 Acc: 79.38% | Time: 129.3s [BEST]
+2026-12-01 17:04:36 | INFO     | [BASELINE] Epoch 07/12 | LR: 0.000755 | Train Loss: 0.7209 Acc: 74.93% | Val Loss: 0.5568 Acc: 80.24% | Time: 111.2s [BEST]
+2026-12-01 17:06:29 | INFO     | [BASELINE] Epoch 08/12 | LR: 0.000562 | Train Loss: 0.6734 Acc: 76.46% | Val Loss: 0.5369 Acc: 81.16% | Time: 112.6s [BEST]
+2026-12-01 17:08:22 | INFO     | [BASELINE] Epoch 09/12 | LR: 0.000383 | Train Loss: 0.6361 Acc: 77.80% | Val Loss: 0.5003 Acc: 82.12% | Time: 113.0s [BEST]
+2026-12-01 17:10:15 | INFO     | [BASELINE] Epoch 10/12 | LR: 0.000228 | Train Loss: 0.6138 Acc: 78.58% | Val Loss: 0.4864 Acc: 83.10% | Time: 113.6s [BEST]
+2026-12-01 17:12:04 | INFO     | [BASELINE] Epoch 11/12 | LR: 0.000110 | Train Loss: 0.5957 Acc: 79.18% | Val Loss: 0.4767 Acc: 83.12% | Time: 108.6s [BEST]
+2026-12-01 17:13:54 | INFO     | [BASELINE] Epoch 12/12 | LR: 0.000035 | Train Loss: 0.5849 Acc: 79.68% | Val Loss: 0.4717 Acc: 83.38% | Time: 110.2s [BEST]
+2026-12-01 17:13:54 | INFO     | Finished training baseline in 1391.0s (wall 1391.6s). Best Val Acc: 83.38%
+2026-12-01 17:13:55 | INFO     | Saved training curves: D:\Ever Quint\CIFAR-10 Image Classification\outputs\plots\baseline_loss_curve.png, D:\Ever Quint\CIFAR-10 Image Classification\outputs\plots\baseline_accuracy_curve.png

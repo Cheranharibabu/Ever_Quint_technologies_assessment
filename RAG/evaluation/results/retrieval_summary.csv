@@ -1,0 +1,4 @@
+strategy,top_k,num_queries,precision_at_k,recall_at_k,mrr,hit_rate_at_k,avg_latency_ms
+keyword,5,24,0.8667,1.0,1.0,1.0,7.09
+semantic,5,24,0.825,0.9583,0.9028,0.9583,0.9
+hybrid,5,24,0.8667,1.0,0.9028,1.0,8.47

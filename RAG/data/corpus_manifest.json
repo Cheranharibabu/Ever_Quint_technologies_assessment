@@ -1,0 +1,240 @@
+{
+  "generated_at": "2026-12-02T04:29:46.777087+00:00",
+  "total_documents": 26,
+  "documents": [
+    {
+      "document_name": "arxiv_2005_11401_rag_knowledge_intensive_nlp",
+      "format": "pdf",
+      "source_type": "arXiv",
+      "license": "arXiv.org perpetual, non-exclusive license / Author CC-BY",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "local_path": "data/raw/arxiv_pdfs/arxiv_2005_11401_rag_knowledge_intensive_nlp.pdf"
+    },
+    {
+      "document_name": "arxiv_2004_04906_dense_passage_retrieval",
+      "format": "pdf",
+      "source_type": "arXiv",
+      "license": "arXiv.org perpetual, non-exclusive license / Author CC-BY",
+      "url": "https://arxiv.org/abs/2004.04906",
+      "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "local_path": "data/raw/arxiv_pdfs/arxiv_2004_04906_dense_passage_retrieval.pdf"
+    },
+    {
+      "document_name": "arxiv_2112_04426_retro_retrieval_trillions_tokens",
+      "format": "pdf",
+      "source_type": "arXiv",
+      "license": "arXiv.org perpetual, non-exclusive license / Author CC-BY",
+      "url": "https://arxiv.org/abs/2112.04426",
+      "title": "Improving language models by retrieving from trillions of tokens",
+      "local_path": "data/raw/arxiv_pdfs/arxiv_2112_04426_retro_retrieval_trillions_tokens.pdf"
+    },
+    {
+      "document_name": "arxiv_2002_08909_realm_retrieval_augmented_pretraining",
+      "format": "pdf",
+      "source_type": "arXiv",
+      "license": "arXiv.org perpetual, non-exclusive license / Author CC-BY",
+      "url": "https://arxiv.org/abs/2002.08909",
+      "title": "REALM: Retrieval-Augmented Language Model Pre-Training",
+      "local_path": "data/raw/arxiv_pdfs/arxiv_2002_08909_realm_retrieval_augmented_pretraining.pdf"
+    },
+    {
+      "document_name": "arxiv_2004_12832_colbert_late_interaction",
+      "format": "pdf",
+      "source_type": "arXiv",
+      "license": "arXiv.org perpetual, non-exclusive license / Author CC-BY",
+      "url": "https://arxiv.org/abs/2004.12832",
+      "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+      "local_path": "data/raw/arxiv_pdfs/arxiv_2004_12832_colbert_late_interaction.pdf"
+    },
+    {
+      "document_name": "arxiv_2212_10496_hyde_zero_shot_dense_retrieval",
+      "format": "pdf",
+      "source_type": "arXiv",
+      "license": "arXiv.org perpetual, non-exclusive license / Author CC-BY",
+      "url": "https://arxiv.org/abs/2212.10496",
+      "title": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+      "local_path": "data/raw/arxiv_pdfs/arxiv_2212_10496_hyde_zero_shot_dense_retrieval.pdf"
+    },
+    {
+      "document_name": "arxiv_2310_11511_self_rag_self_reflection",
+      "format": "pdf",
+      "source_type": "arXiv",
+      "license": "arXiv.org perpetual, non-exclusive license / Author CC-BY",
+      "url": "https://arxiv.org/abs/2310.11511",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "local_path": "data/raw/arxiv_pdfs/arxiv_2310_11511_self_rag_self_reflection.pdf"
+    },
+    {
+      "document_name": "arxiv_2401_15884_corrective_rag_crag",
+      "format": "pdf",
+      "source_type": "arXiv",
+      "license": "arXiv.org perpetual, non-exclusive license / Author CC-BY",
+      "url": "https://arxiv.org/abs/2401.15884",
+      "title": "Corrective Retrieval Augmented Generation",
+      "local_path": "data/raw/arxiv_pdfs/arxiv_2401_15884_corrective_rag_crag.pdf"
+    },
+    {
+      "document_name": "arxiv_2401_18059_raptor_tree_organized_retrieval",
+      "format": "pdf",
+      "source_type": "arXiv",
+      "license": "arXiv.org perpetual, non-exclusive license / Author CC-BY",
+      "url": "https://arxiv.org/abs/2401.18059",
+      "title": "RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval",
+      "local_path": "data/raw/arxiv_pdfs/arxiv_2401_18059_raptor_tree_organized_retrieval.pdf"
+    },
+    {
+      "document_name": "arxiv_2307_03172_lost_in_the_middle",
+      "format": "pdf",
+      "source_type": "arXiv",
+      "license": "arXiv.org perpetual, non-exclusive license / Author CC-BY",
+      "url": "https://arxiv.org/abs/2307.03172",
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "local_path": "data/raw/arxiv_pdfs/arxiv_2307_03172_lost_in_the_middle.pdf"
+    },
+    {
+      "document_name": "arxiv_1908_10084_sentence_bert",
+      "format": "pdf",
+      "source_type": "arXiv",
+      "license": "arXiv.org perpetual, non-exclusive license / Author CC-BY",
+      "url": "https://arxiv.org/abs/1908.10084",
+      "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+      "local_path": "data/raw/arxiv_pdfs/arxiv_1908_10084_sentence_bert.pdf"
+    },
+    {
+      "document_name": "arxiv_1706_03762_attention_is_all_you_need",
+      "format": "pdf",
+      "source_type": "arXiv",
+      "license": "arXiv.org perpetual, non-exclusive license / Author CC-BY",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "title": "Attention Is All You Need",
+      "local_path": "data/raw/arxiv_pdfs/arxiv_1706_03762_attention_is_all_you_need.pdf"
+    },
+    {
+      "document_name": "arxiv_1810_04805_bert_bidirectional_transformers",
+      "format": "pdf",
+      "source_type": "arXiv",
+      "license": "arXiv.org perpetual, non-exclusive license / Author CC-BY",
+      "url": "https://arxiv.org/abs/1810.04805",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "local_path": "data/raw/arxiv_pdfs/arxiv_1810_04805_bert_bidirectional_transformers.pdf"
+    },
+    {
+      "document_name": "arxiv_2210_03629_react_reasoning_and_acting",
+      "format": "pdf",
+      "source_type": "arXiv",
+      "license": "arXiv.org perpetual, non-exclusive license / Author CC-BY",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "local_path": "data/raw/arxiv_pdfs/arxiv_2210_03629_react_reasoning_and_acting.pdf"
+    },
+    {
+      "document_name": "arxiv_2201_11903_chain_of_thought_prompting",
+      "format": "pdf",
+      "source_type": "arXiv",
+      "license": "arXiv.org perpetual, non-exclusive license / Author CC-BY",
+      "url": "https://arxiv.org/abs/2201.11903",
+      "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "local_path": "data/raw/arxiv_pdfs/arxiv_2201_11903_chain_of_thought_prompting.pdf"
+    },
+    {
+      "document_name": "arxiv_2106_09685_lora_low_rank_adaptation",
+      "format": "pdf",
+      "source_type": "arXiv",
+      "license": "arXiv.org perpetual, non-exclusive license / Author CC-BY",
+      "url": "https://arxiv.org/abs/2106.09685",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "local_path": "data/raw/arxiv_pdfs/arxiv_2106_09685_lora_low_rank_adaptation.pdf"
+    },
+    {
+      "document_name": "wiki_okapi_bm25",
+      "format": "md",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Okapi_BM25",
+      "title": "Okapi BM25",
+      "local_path": "data/raw/wikipedia/wiki_okapi_bm25.md"
+    },
+    {
+      "document_name": "wiki_information_retrieval",
+      "format": "md",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Information_retrieval",
+      "title": "Information retrieval",
+      "local_path": "data/raw/wikipedia/wiki_information_retrieval.md"
+    },
+    {
+      "document_name": "wiki_cosine_similarity",
+      "format": "txt",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Cosine_similarity",
+      "title": "Cosine similarity",
+      "local_path": "data/raw/wikipedia/wiki_cosine_similarity.txt"
+    },
+    {
+      "document_name": "wiki_vector_database",
+      "format": "md",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Vector_database",
+      "title": "Vector database",
+      "local_path": "data/raw/wikipedia/wiki_vector_database.md"
+    },
+    {
+      "document_name": "wiki_retrieval_augmented_generation",
+      "format": "md",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+      "title": "Retrieval-augmented generation",
+      "local_path": "data/raw/wikipedia/wiki_retrieval_augmented_generation.md"
+    },
+    {
+      "document_name": "wiki_rouge_metric",
+      "format": "txt",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/ROUGE_(metric)",
+      "title": "ROUGE (metric)",
+      "local_path": "data/raw/wikipedia/wiki_rouge_metric.txt"
+    },
+    {
+      "document_name": "wiki_ai_hallucination",
+      "format": "md",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)",
+      "title": "Hallucination (artificial intelligence)",
+      "local_path": "data/raw/wikipedia/wiki_ai_hallucination.md"
+    },
+    {
+      "document_name": "wiki_transformer_architecture",
+      "format": "txt",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning)",
+      "title": "Transformer (deep learning)",
+      "local_path": "data/raw/wikipedia/wiki_transformer_architecture.txt"
+    },
+    {
+      "document_name": "arxiv_papers_catalog",
+      "format": "csv",
+      "source_type": "Generated Catalog from arXiv API",
+      "license": "CC0 / Metadata",
+      "url": "https://export.arxiv.org/api/query",
+      "title": "arXiv Corpus Catalog",
+      "local_path": "data/raw/arxiv_papers_catalog.csv"
+    },
+    {
+      "document_name": "corpus_overview_guide",
+      "format": "docx",
+      "source_type": "Generated Corpus Guide",
+      "license": "Project Documentation",
+      "url": "",
+      "title": "Hybrid RAG Corpus Overview Guide",
+      "local_path": "data/raw/corpus_overview_guide.docx"
+    }
+  ]
+}

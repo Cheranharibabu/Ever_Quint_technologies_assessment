@@ -1,0 +1,17 @@
+2026-12-01 17:27:14 | INFO     | Starting training for 'residual' on device=cpu (PyTorch 2.15.0+cpu)
+2026-12-01 17:27:17 | INFO     | Dataset ready | train=45000 val=5000 test=10000 | batch=(128, 3, 32, 32)
+2026-12-01 17:27:17 | INFO     | Model 'residual' | Total params: 678,058 | Trainable params: 678,058
+2026-12-01 17:30:29 | INFO     | [RESIDUAL] Epoch 01/12 | LR: 0.001500 | Train Loss: 1.6843 Acc: 38.14% | Val Loss: 1.3457 Acc: 50.74% | Time: 191.9s [BEST]
+2026-12-01 17:34:07 | INFO     | [RESIDUAL] Epoch 02/12 | LR: 0.001475 | Train Loss: 1.2794 Acc: 53.56% | Val Loss: 1.0474 Acc: 62.56% | Time: 217.8s [BEST]
+2026-12-01 17:37:41 | INFO     | [RESIDUAL] Epoch 03/12 | LR: 0.001400 | Train Loss: 1.0888 Acc: 61.25% | Val Loss: 0.9806 Acc: 64.28% | Time: 214.5s [BEST]
+2026-12-01 17:41:15 | INFO     | [RESIDUAL] Epoch 04/12 | LR: 0.001282 | Train Loss: 0.9833 Acc: 65.15% | Val Loss: 0.8803 Acc: 69.16% | Time: 214.0s [BEST]
+2026-12-01 17:44:54 | INFO     | [RESIDUAL] Epoch 05/12 | LR: 0.001128 | Train Loss: 0.8959 Acc: 68.41% | Val Loss: 0.7914 Acc: 71.62% | Time: 218.3s [BEST]
+2026-12-01 17:49:14 | INFO     | [RESIDUAL] Epoch 06/12 | LR: 0.000948 | Train Loss: 0.8175 Acc: 71.32% | Val Loss: 0.7047 Acc: 75.66% | Time: 260.2s [BEST]
+2026-12-01 17:53:00 | INFO     | [RESIDUAL] Epoch 07/12 | LR: 0.000755 | Train Loss: 0.7516 Acc: 73.85% | Val Loss: 0.6587 Acc: 76.14% | Time: 225.9s [BEST]
+2026-12-01 17:56:38 | INFO     | [RESIDUAL] Epoch 08/12 | LR: 0.000562 | Train Loss: 0.6983 Acc: 75.89% | Val Loss: 0.6180 Acc: 78.46% | Time: 217.8s [BEST]
+2026-12-01 18:00:21 | INFO     | [RESIDUAL] Epoch 09/12 | LR: 0.000383 | Train Loss: 0.6534 Acc: 77.44% | Val Loss: 0.5676 Acc: 80.16% | Time: 223.6s [BEST]
+2026-12-01 18:03:54 | INFO     | [RESIDUAL] Epoch 10/12 | LR: 0.000228 | Train Loss: 0.6205 Acc: 78.51% | Val Loss: 0.5294 Acc: 81.46% | Time: 212.3s [BEST]
+2026-12-01 18:07:58 | INFO     | [RESIDUAL] Epoch 11/12 | LR: 0.000110 | Train Loss: 0.5984 Acc: 79.27% | Val Loss: 0.5198 Acc: 81.82% | Time: 245.3s [BEST]
+2026-12-01 18:11:41 | INFO     | [RESIDUAL] Epoch 12/12 | LR: 0.000035 | Train Loss: 0.5804 Acc: 79.82% | Val Loss: 0.5105 Acc: 82.08% | Time: 223.1s [BEST]
+2026-12-01 18:11:41 | INFO     | Finished training residual in 2664.7s (wall 2665.3s). Best Val Acc: 82.08%
+2026-12-01 18:11:42 | INFO     | Saved training curves: D:\Ever Quint\CIFAR-10 Image Classification\outputs\plots\residual_loss_curve.png, D:\Ever Quint\CIFAR-10 Image Classification\outputs\plots\residual_accuracy_curve.png

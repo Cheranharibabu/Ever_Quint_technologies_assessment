@@ -1,0 +1,25 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Dataset & downloaded artifacts
+data/cifar-10-batches-py/
+data/*.tar.gz
+
+# Outputs (keep directory structure, ignore large binaries if desired; for interview submission keep plots/reports tracked or selectively ignored)
+outputs/checkpoints/*.pth
+outputs/checkpoints/**/*.pth
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

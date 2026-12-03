@@ -1,0 +1,219 @@
+{
+  "model_name": "residual",
+  "checkpoint_path": "D:\\Ever Quint\\CIFAR-10 Image Classification\\outputs\\checkpoints\\residual\\residual_best.pth",
+  "checkpoint_epoch": 12,
+  "total_params": 678058,
+  "trainable_params": 678058,
+  "training_duration_sec": 2664.6520390000114,
+  "final_train_acc": 0.7982,
+  "best_val_acc": 0.8208,
+  "test_loss": 0.5204072834968567,
+  "accuracy": 0.8186,
+  "macro_precision": 0.8184857246169839,
+  "macro_recall": 0.8186,
+  "macro_f1": 0.8180577519668925,
+  "weighted_precision": 0.8184857246169838,
+  "weighted_recall": 0.8186,
+  "weighted_f1": 0.8180577519668923,
+  "per_class": {
+    "Airplane": {
+      "accuracy": 0.836,
+      "precision": 0.8326693227091634,
+      "recall": 0.836,
+      "f1_score": 0.8343313373253493,
+      "support": 1000
+    },
+    "Automobile": {
+      "accuracy": 0.917,
+      "precision": 0.9234642497482377,
+      "recall": 0.917,
+      "f1_score": 0.9202207727044657,
+      "support": 1000
+    },
+    "Bird": {
+      "accuracy": 0.705,
+      "precision": 0.7638136511375948,
+      "recall": 0.705,
+      "f1_score": 0.733229329173167,
+      "support": 1000
+    },
+    "Cat": {
+      "accuracy": 0.636,
+      "precision": 0.686084142394822,
+      "recall": 0.636,
+      "f1_score": 0.6600934094447327,
+      "support": 1000
+    },
+    "Deer": {
+      "accuracy": 0.807,
+      "precision": 0.799009900990099,
+      "recall": 0.807,
+      "f1_score": 0.8029850746268656,
+      "support": 1000
+    },
+    "Dog": {
+      "accuracy": 0.767,
+      "precision": 0.6947463768115942,
+      "recall": 0.767,
+      "f1_score": 0.7290874524714829,
+      "support": 1000
+    },
+    "Frog": {
+      "accuracy": 0.849,
+      "precision": 0.8218780251694094,
+      "recall": 0.849,
+      "f1_score": 0.8352188883423513,
+      "support": 1000
+    },
+    "Horse": {
+      "accuracy": 0.84,
+      "precision": 0.875,
+      "recall": 0.84,
+      "f1_score": 0.8571428571428571,
+      "support": 1000
+    },
+    "Ship": {
+      "accuracy": 0.912,
+      "precision": 0.9047619047619048,
+      "recall": 0.912,
+      "f1_score": 0.9083665338645418,
+      "support": 1000
+    },
+    "Truck": {
+      "accuracy": 0.917,
+      "precision": 0.8834296724470135,
+      "recall": 0.917,
+      "f1_score": 0.8999018645731109,
+      "support": 1000
+    }
+  },
+  "confusion_matrix": [
+    [
+      836,
+      11,
+      41,
+      17,
+      7,
+      2,
+      6,
+      5,
+      50,
+      25
+    ],
+    [
+      13,
+      917,
+      2,
+      2,
+      1,
+      2,
+      3,
+      2,
+      6,
+      52
+    ],
+    [
+      51,
+      1,
+      705,
+      39,
+      63,
+      58,
+      53,
+      13,
+      6,
+      11
+    ],
+    [
+      15,
+      3,
+      39,
+      636,
+      31,
+      179,
+      55,
+      23,
+      12,
+      7
+    ],
+    [
+      12,
+      2,
+      38,
+      26,
+      807,
+      26,
+      44,
+      41,
+      2,
+      2
+    ],
+    [
+      5,
+      4,
+      33,
+      106,
+      36,
+      767,
+      17,
+      30,
+      2,
+      0
+    ],
+    [
+      6,
+      0,
+      38,
+      57,
+      22,
+      22,
+      849,
+      2,
+      2,
+      2
+    ],
+    [
+      11,
+      1,
+      19,
+      29,
+      42,
+      44,
+      3,
+      840,
+      2,
+      9
+    ],
+    [
+      37,
+      19,
+      4,
+      10,
+      1,
+      1,
+      2,
+      1,
+      912,
+      13
+    ],
+    [
+      18,
+      35,
+      4,
+      5,
+      0,
+      3,
+      1,
+      3,
+      14,
+      917
+    ]
+  ],
+  "total_test_samples": 10000,
+  "total_misclassified": 1814,
+  "plots": {
+    "confusion_matrix": "D:\\Ever Quint\\CIFAR-10 Image Classification\\outputs\\plots\\residual_confusion_matrix.png",
+    "correct_predictions": "D:\\Ever Quint\\CIFAR-10 Image Classification\\outputs\\predictions\\residual_correct_predictions.png",
+    "misclassified_predictions": "D:\\Ever Quint\\CIFAR-10 Image Classification\\outputs\\predictions\\residual_misclassified_predictions.png"
+  }
+}
